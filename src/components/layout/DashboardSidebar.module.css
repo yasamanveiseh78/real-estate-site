@@ -1,3 +1,4 @@
+
 .container {
   display: flex;
   justify-content: space-between;
@@ -96,7 +97,7 @@
   }
 
   .menu {
-    width: auto;
+    width: 100%;
   }
 
   .toggle {
@@ -105,7 +106,7 @@
     justify-content: center;
     align-items: center;
     gap: 10px;
-    width: auto;
+    width: 100%;
     padding-bottom: 18px;
     pointer-events: auto;
     cursor: pointer;
@@ -131,7 +132,7 @@
     border-right: 2px solid #0b4055;
     border-bottom: 2px solid #0b4055;
     transform: rotate(45deg);
-    transition: transform 0.2s;
+    transition: transform 0.3s ease;
   }
 
   .toggleOpen::after {
@@ -143,23 +144,31 @@
   }
 
   .links {
-    display: none;
-    position: absolute;
-    top: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 220px;
-    max-width: 90vw;
-    padding: 10px 20px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: #0b40554a 0px 4px 15px;
-    z-index: 100;
+    position: static;
+    width: 100%;
+    padding: 0 20px;
     box-sizing: border-box;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      padding 0.4s ease,
+      visibility 0s linear 0.4s;
   }
 
   .linksOpen {
-    display: flex;
+    max-height: 300px;
+    opacity: 1;
+    visibility: visible;
+    padding: 10px 20px;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      padding 0.4s ease,
+      visibility 0s;
   }
 
   .sidebar a {

@@ -1,18 +1,12 @@
 import Link from "next/link";
-import { RiHome3Fill } from "react-icons/ri";
-import { MdApartment } from "react-icons/md";
-import { GiOfficeChair } from "react-icons/gi";
 import { HiOutlineLocationMarker } from "react-icons/hi";
-import { BiLeftArrowAlt, BiStore } from "react-icons/bi";
+import { BiLeftArrowAlt} from "react-icons/bi";
 import { sp } from "@/utils/replaceNumber";
+import { icons } from "@/constants/icons";
 import styles from "@/components/module/Card.module.css";
-function Card({ data: { category, title, location, price } }) {
-  const icons = {
-    villa: <RiHome3Fill />,
-    apartment: <MdApartment />,
-    store: <BiStore />,
-    office: <GiOfficeChair />,
-  };
+function Card({ data: {_id, category, title, location, price } }) {
+
+  
   return (
     <div className={styles.container}>
       <div className={styles.icon}>{icons[category]}</div>
@@ -22,7 +16,7 @@ function Card({ data: { category, title, location, price } }) {
         {location}
       </p>
       <span>{sp(price)} تومان </span>
-      <Link href="/">
+      <Link href={`/buy-residential/${_id}`}>
         مشاهده آگهی <BiLeftArrowAlt />
       </Link>
     </div>

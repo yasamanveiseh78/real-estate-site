@@ -10,12 +10,10 @@ function SidebarMenu({ email, children }) {
   const ref = useRef(null);
   const pathname = usePathname();
 
-  // بستن کرکره بعد از رفتن به صفحه دیگه
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  // بستن با کلیک بیرون یا زدن Escape
   useEffect(() => {
     const onClick = (e) => {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false);
