@@ -24,3 +24,18 @@
   font-size: 1.1rem;
   margin-bottom: 5px;
 }
+
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .container input,
+  .container textarea {
+    width: 100%;
+    max-width: 300px;
+  }
+}

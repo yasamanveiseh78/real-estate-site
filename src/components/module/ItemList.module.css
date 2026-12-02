@@ -1,8 +1,22 @@
-.container ul {
-  padding-right: 20px;
+.list {
+  list-style: none;
+  padding: 0;
   margin-bottom: 50px;
 }
 
-.container li::marker {
-  color: #0b4055;
+.list li {
+  position: relative;
+  padding-right: 18px;
+  margin-bottom: 12px;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #0b4055;
 }

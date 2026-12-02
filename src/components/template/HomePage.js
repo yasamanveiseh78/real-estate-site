@@ -1,7 +1,7 @@
-import { FiCircle } from "react-icons/fi";
+
 import CategoryCard from "@/components/module/CategoryCard";
 import { FaCity } from "react-icons/fa";
-import { categories, cities, services } from "@/constants/srtings";
+import { categories, cities } from "@/constants/srtings";
 import styles from "@/components/template/HomePage.module.css";
 
 function HomePage() {
@@ -10,14 +10,6 @@ function HomePage() {
       <div className={styles.banner}>
         <div className={styles.desc}>
           <h1>سامانه خرید و اجاره ملک</h1>
-          <ul>
-            {services.map((i) => (
-              <li key={i}>
-                <FiCircle />
-                <span>{i}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
       <div className={styles.categories}>
