@@ -1,0 +1,95 @@
+.container {
+  border-bottom: 2px solid #0b4055;
+  padding-bottom: 10px;
+  margin-bottom: 50px;
+}
+
+.container h3 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #0b4055;
+  margin-bottom: 20px;
+}
+
+.container p {
+  text-align: justify;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.properties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.properties span {
+  background-color: #0b40551a;
+  color: #0b4055;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.container button {
+  background-color: #0b4055;
+  border: none;
+  padding: 7px 15px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container button:hover {
+  background-color: #155b70;
+  color: #fff;
+}
+
+/* تبلت و موبایل */
+@media (max-width: 768px) {
+  .container {
+    margin-bottom: 35px;
+  }
+
+  .container h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+
+  .container p {
+    margin-bottom: 15px;
+  }
+
+  .properties {
+    gap: 8px;
+  }
+
+  .properties span {
+    font-size: 0.9rem;
+  }
+}
+
+/* موبایل کوچک */
+@media (max-width: 480px) {
+  .container {
+    margin-bottom: 25px;
+  }
+
+  .container h3 {
+    font-size: 1rem;
+  }
+
+  .properties span {
+    padding: 5px 8px;
+    font-size: 0.85rem;
+  }
+
+  .container button {
+    width: 100%;
+    margin-top: 12px;
+  }
+}

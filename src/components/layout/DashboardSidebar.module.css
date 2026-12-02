@@ -40,6 +40,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 6px;
   pointer-events: none;
   cursor: default;
 }
@@ -49,12 +50,17 @@
   color: #0b4055;
 }
 
+.admin {
+  color: #0b4055;
+  font-size: 0.95rem;
+}
+
 .email {
   display: block;
   color: grey;
   font-size: 1.1rem;
   font-weight: 400;
-  margin-top: 20px;
+  margin-top: 2px;
 }
 
 .divider {

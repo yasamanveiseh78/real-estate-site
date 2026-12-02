@@ -19,7 +19,7 @@ export async function GET() {
   } catch (err) {
     console.log(err);
     return NextResponse.json(
-      { error: "مشکلی در سرور رخ داده است" },
+      { error: "مشکلی در سرور رخ داده است" }, 
       { status: 500 }
     );
   }
@@ -85,7 +85,7 @@ export async function POST(req) {
       category,
       price: +price,
       userId: new Types.ObjectId(user._id),
-      published: true,
+      published: false,
     });
     console.log(newProfile);
     return NextResponse.json(

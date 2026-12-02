@@ -8,6 +8,10 @@ const userSchema = new Schema({
     type: String,
     required: true,
   },
+  role: {
+    type: String,
+    default: "User",
+  },
   createdAt: {
     type: Date,
     default: () => Date.now(),
