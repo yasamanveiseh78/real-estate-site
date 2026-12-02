@@ -1,26 +1,33 @@
 
 import BuyResidentialsPage from "@/components/template/BuyResidentialsPage";
+import connectDB from "@/utils/connectDB";
+import Profile from "@/models/Profile";
 
 async function BuyResidentials({ searchParams }) {
-  const res = await fetch("http://localhost:3000/api/profile", {
-    cache: "no-store",
-  });
+  try {
+    await connectDB();
 
-  const data = await res.json();
+    const profiles = await Profile.find({ published: true })
+      .select("-userId")
+      .lean();
 
-  if (data.error) return <h3>مشکلی پیش آمده است</h3>;
+    const data = JSON.parse(JSON.stringify(profiles));
 
-  const { category } = await searchParams;
+    const { category } = await searchParams;
 
-  let finalData = data.data;
+    let finalData = data;
 
-  if (category) {
-    finalData = finalData.filter(
-      (i) => i.category === category
-    );
+    if (category) {
+      finalData = finalData.filter(
+        (i) => i.category === category
+      );
+    }
+
+    return <BuyResidentialsPage data={finalData} />;
+  } catch (error) {
+    console.log(error);
+    return <h3>مشکلی پیش آمده است</h3>;
   }
-
-  return <BuyResidentialsPage data={finalData} />;
 }
 
 export default BuyResidentials;
